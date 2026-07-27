@@ -1,0 +1,83 @@
+# Expense Categorizer
+
+# Ask the user for the expense amount and description
+amount = input("Enter the expense amount: ")
+description = input("Enter the expense description: ").strip()
+
+# Validate the description
+if description == "":
+    print("Error: Description cannot be empty.")
+
+# Validate the amount
+elif not amount.isdigit():
+    print("Error: Amount must be a whole number.")
+
+elif int(amount) <= 0:
+    print("Error: Amount must be greater than 0.")
+
+else:
+    # Convert amount to an integer
+    amount = int(amount)
+
+    # Convert description to lowercase for keyword matching
+    description = description.lower()
+
+    # Categorize the expense
+    if "bus" in description or "taxi" in description or "fuel" in description:
+        category = "Transport"
+
+    elif "lunch" in description or "market" in description or "groceries" in description:
+        category = "Food"
+
+    elif "rent" in description or "electricity" in description or "water" in description:
+        category = "Utilities"
+
+    else:
+        category = "Other"
+
+    # Display the results
+    print("\nExpense Summary")
+    print("----------------")
+    print("Amount:", amount)
+    print("Description:", description)
+    print("Category:", category)
+
+    # Flag expenses above 5000
+    if amount > 5000:
+        print("Status: Review Required")
+    else:
+        print("Status: Approved")
+
+Enter the expense amount: 9000
+Enter the expense description: Rent payment
+
+Expense Summary
+----------------
+Amount: 9000
+Description: rent payment
+Category: Utilities
+Status: Review Required
+
+Enter the expense amount: 15.6
+Enter the expense description: Lunch
+Error: Amount must be a whole number.
+
+Enter the expense amount: 4000
+Enter the expense description: groceries
+
+Expense Summary
+----------------
+Amount: 4000
+Description: groceries
+Category: Food
+Status: Approved
+
+Enter the expense amount: 300
+Enter the expense description: pens
+
+Expense Summary
+----------------
+Amount: 300
+Description: pens
+Category: Other
+Status: Approved
